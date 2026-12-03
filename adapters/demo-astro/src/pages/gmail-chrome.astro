@@ -1,5 +1,6 @@
 ---
 import DemoLayout from '../layouts/DemoLayout.astro';
+import DemoBand from '../components/DemoBand.astro';
 import PilesDemo from '../components/solid/PilesDemo';
 
 const description =
@@ -13,13 +14,15 @@ const description =
     frame and replaces the message list with the desk, so the new behavior sits in a room you
     already recognize.
   </p>
-  <div class="facsimile-bezel">
-    <div class="window-caption">
-      <span class="window-name">Gmail</span>
-      <span class="window-controls" aria-hidden="true"><i></i><i></i><i></i></span>
+  <DemoBand label="Gmail chrome desk">
+    <div class="facsimile-bezel">
+      <div class="window-caption">
+        <span class="window-name">Gmail</span>
+        <span class="window-controls" aria-hidden="true"><i></i><i></i><i></i></span>
+      </div>
+      <div class="window-body">
+        <PilesDemo client:load providerChrome={true} />
+      </div>
     </div>
-    <div class="window-body">
-      <PilesDemo client:load providerChrome={true} />
-    </div>
-  </div>
+  </DemoBand>
 </DemoLayout>

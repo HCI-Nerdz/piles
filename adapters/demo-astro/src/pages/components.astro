@@ -1,5 +1,6 @@
 ---
 import DemoLayout from '../layouts/DemoLayout.astro';
+import DemoBand from '../components/DemoBand.astro';
 import ComponentCatalog from '../components/solid/ComponentCatalog';
 
 const description =
@@ -12,5 +13,7 @@ const description =
     These are the pieces the desk is made of. Sentiment is a color you can name. A preview is the
     note itself. A pile is one sender, stacked. The tray is only the mail you chose to open.
   </p>
-  <ComponentCatalog client:load />
+  <DemoBand label="Building blocks">
+    <ComponentCatalog client:load />
+  </DemoBand>
 </DemoLayout>

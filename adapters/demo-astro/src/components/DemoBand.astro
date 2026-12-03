@@ -1,0 +1,13 @@
+---
+interface Props {
+  label: string;
+}
+
+const { label } = Astro.props;
+---
+
+<section class="demo-band" aria-label={label}>
+  <div class="demo-band-top">Demo</div>
+  <slot />
+  <div class="demo-band-bottom" aria-hidden="true"></div>
+</section>

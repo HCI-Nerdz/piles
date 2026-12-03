@@ -1,20 +1,20 @@
 :root {
-  --page-bg: #f4efe6;
-  --page-ink: #1c1917;
-  --page-muted: #57534e;
-  --page-line: #e7e0d4;
-  --page-accent: #0f6e6b;
-  --page-surface: #fffdf8;
+  --page-bg: var(--demo-bar-bg);
+  --page-ink: var(--demo-ink);
+  --page-muted: var(--demo-muted);
+  --page-line: color-mix(in srgb, var(--demo-ink) 16%, transparent);
+  --page-accent: var(--demo-bar);
+  --page-surface: #f7f9fb;
   color-scheme: light;
 }
 
 html[data-theme='dark'] {
-  --page-bg: #1c1917;
-  --page-ink: #f5f0e8;
-  --page-muted: #a8a29e;
-  --page-line: #44403c;
-  --page-accent: #5eead4;
-  --page-surface: #292524;
+  --page-bg: var(--demo-bar-bg);
+  --page-ink: var(--demo-ink);
+  --page-muted: var(--demo-muted);
+  --page-line: color-mix(in srgb, var(--demo-ink) 16%, transparent);
+  --page-accent: var(--demo-bar);
+  --page-surface: #243044;
   color-scheme: dark;
 }
 

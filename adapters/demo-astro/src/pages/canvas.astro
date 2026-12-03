@@ -1,5 +1,6 @@
 ---
 import DemoLayout from '../layouts/DemoLayout.astro';
+import DemoBand from '../components/DemoBand.astro';
 import PilesDemo from '../components/solid/PilesDemo';
 
 const description =
@@ -15,13 +16,15 @@ const description =
     instead of listed. Open a note and it stays in the tray. Nothing else loads. Open a pile when
     you want that sender’s stack, then come back to the inbox.
   </p>
-  <div class="facsimile-bezel">
-    <div class="window-caption">
-      <span class="window-name">Piles</span>
-      <span class="window-controls" aria-hidden="true"><i></i><i></i><i></i></span>
+  <DemoBand label="Canvas desk">
+    <div class="facsimile-bezel">
+      <div class="window-caption">
+        <span class="window-name">Piles</span>
+        <span class="window-controls" aria-hidden="true"><i></i><i></i><i></i></span>
+      </div>
+      <div class="window-body">
+        <PilesDemo client:load providerChrome={false} />
+      </div>
     </div>
-    <div class="window-body">
-      <PilesDemo client:load providerChrome={false} />
-    </div>
-  </div>
+  </DemoBand>
 </DemoLayout>

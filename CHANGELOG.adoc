@@ -12,6 +12,11 @@ The published demo was a header over an unstyled page.
 * The home page is a chooser for the canvas, Gmail chrome, and the building blocks. Each desk explains what the colors, glow, and sender piles are for.
 * Detail: link:changelog-details/2026-12-03%20-%20demo-desk.adoc[Demo desk you can see]
 
+=== Demo theme and the DEMO band
+
+* The page uses the HCI Nerdz demo theme, so it is not the marketing site. The canvas, Gmail chrome, and building blocks sit inside the DEMO band. The window mockup stays inside that band.
+* Detail: link:changelog-details/2026-12-03%20-%20demo-theme.adoc[Demo theme and the DEMO band]
+
 == 2026-08-19
 
 === First monorepo

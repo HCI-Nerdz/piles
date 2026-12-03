@@ -1,0 +1,107 @@
+/* HCI Nerdz demo theme.
+   Canonical file: HCI-Nerdz.github.io src/styles/demo-theme.css
+   Marketing pages stay on the warm paper tokens in global.css.
+   A live demo uses this theme so it is not the org page.
+   The DEMO band is the boundary around the live surface.
+   Include .demo-band-top (text "Demo") and .demo-band-bottom in the HTML.
+   The org site injects those bars when they are missing.
+   Standalone demo repos vendor this file. Refresh the copy from here.
+   Do not edit a vendor copy in place. */
+
+:root {
+  --demo-bar: #0f7a73;
+  --demo-bar-bg: #d7e0ea;
+  --demo-ink: #0e1218;
+  --demo-muted: #41505c;
+}
+
+html[data-theme='dark'] {
+  --demo-bar: #e8a54b;
+  --demo-bar-bg: #1a2430;
+  --demo-ink: #e8e4d9;
+  --demo-muted: #b8b3a6;
+}
+
+/* Standalone demo sites. The org marketing pages do not use this class. */
+html.demo-theme {
+  --paper: var(--demo-ink);
+  --max: 72rem;
+  --font-body: system-ui, "Segoe UI", sans-serif;
+  --site-header-h: 0px;
+  background: var(--demo-bar-bg);
+  color: var(--demo-ink);
+  overflow-x: clip;
+}
+
+/* The essay stays in the column. The demo breaks out to the screen edges. */
+.demo-band {
+  --demo-pad: max(1rem, calc((100vw - min(100vw - 2rem, var(--max, 68rem))) / 2));
+  box-sizing: border-box;
+  width: 100vw;
+  max-width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  padding: 0 var(--demo-pad);
+  background: var(--demo-bar-bg);
+  color: var(--paper, var(--demo-ink));
+}
+
+/* Bars are the edges of the band. A flex or grid demo would otherwise
+   place them in the same row as the controls, and an empty bar shrinks
+   to nothing. Full basis puts each bar on its own line; the width plus
+   the negative margin paints that line across the band's padding. */
+.demo-band-top,
+.demo-band-bottom {
+  box-sizing: border-box;
+  flex: 0 0 calc(100% + (var(--demo-pad) * 2));
+  width: calc(100% + (var(--demo-pad) * 2));
+  max-width: none;
+  margin-left: calc(var(--demo-pad) * -1);
+  margin-right: calc(var(--demo-pad) * -1);
+  grid-column: 1 / -1;
+  justify-self: stretch;
+}
+
+/* The label and the top bar are one sticky block. They pin under the site
+   header only while this demo is on screen, then leave with it. */
+.demo-band-top {
+  position: sticky;
+  top: var(--site-header-h, 4.25rem);
+  z-index: 6;
+  padding: 0.7rem var(--demo-pad) 0.75rem;
+  border-top: 0.35rem solid var(--demo-bar);
+  background: var(--demo-bar-bg);
+  color: var(--demo-bar);
+  font-family: var(--font-body, system-ui, sans-serif);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+/* Last child. It is the bottom edge of the band. While that edge is below
+   the screen, it rests on the bottom of the screen and does not cover the
+   controls; when the demo is shorter than the screen, it stays on the edge. */
+.demo-band-bottom {
+  position: sticky;
+  bottom: 0;
+  z-index: 6;
+  height: 0.35rem;
+  margin-top: 0.85rem;
+  margin-bottom: 0;
+  background: var(--demo-bar);
+  pointer-events: none;
+}
+
+/* A desk's own background is more specific than .demo-band. These pairs win so the band stays visible. */
+html .desk.demo-band,
+html .peel-lab.demo-band,
+html .stage.demo-band,
+html[data-theme='dark'] .desk.demo-band,
+html[data-theme='dark'] .peel-lab.demo-band,
+html[data-theme='dark'] .stage.demo-band {
+  padding: 0 var(--demo-pad);
+  background-color: var(--demo-bar-bg);
+  background-image: none;
+}

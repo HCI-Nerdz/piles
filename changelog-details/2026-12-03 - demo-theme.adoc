@@ -1,0 +1,7 @@
+= 2026-12-03
+
+== Demo theme and the DEMO band
+
+The demo page was using the warm paper of the HCI Nerdz marketing site, and the live desks had no DEMO boundary.
+
+The page chrome now uses the org demo theme (`src/styles/demo-theme.css` in HCI-Nerdz.github.io, vendored here). The canvas, the Gmail chrome, and the building blocks sit in the DEMO band. The mail window stays inside that band, in the product palette. The chooser hub has no live desk, so it has no band.

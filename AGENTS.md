@@ -36,6 +36,8 @@ pnpm install
 pnpm dev
 ```
 
+Page chrome uses the HCI Nerdz demo theme. Canonical file: `HCI-Nerdz.github.io` `src/styles/demo-theme.css`. This repo vendors a copy at `adapters/demo-astro/src/styles/demo-theme.css`. Refresh that copy from the canonical file. Do not edit it in place. The canvas, Gmail chrome, and building blocks sit in the DEMO band. The mail window inside the band keeps the product palette. The hub has no band.
+
 ## Framework hosts
 
 - SolidStart: reuse `@hci-nerdz/piles-web-solid` in root layout
