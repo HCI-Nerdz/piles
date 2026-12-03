@@ -1,8 +1,54 @@
 ---
 import DemoLayout from '../layouts/DemoLayout.astro';
-import PilesDemo from '../components/solid/PilesDemo';
+
+const base = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+const description =
+  'Mail as a desk: colored edges for good and bad news, a glow when something is urgent, and sender piles instead of one long list.';
 ---
 
-<DemoLayout title="Piles">
-  <PilesDemo client:load providerChrome={false} />
+<DemoLayout title="Piles · HCI Nerdz" description={description}>
+  <h1>Piles</h1>
+  <p class="lede">
+    A normal inbox is one long list. You open it to check one thing and end up reading every
+    subject in order, because nothing on the page tells you which notes are bad news, which can
+    wait, and which senders have been stacking up.
+  </p>
+  <p class="lede">
+    Piles puts those previews on a desk. Each note keeps a colored edge for how it feels — good
+    through bad — and a glow when it is urgent, even if the news itself is welcome. Notes you have
+    already glanced at drop into a pile for that sender. Mail you open stays in a tray on the side.
+    The next message does not open until you choose it.
+  </p>
+  <ul class="variant-grid" data-ui-check-card-group>
+    <li>
+      <a class="variant-tile" href={`${base}canvas/`}>
+        <img src={`${base}shots/canvas.png`} width="1122" height="585" alt="Mail previews scattered on a desk, with sender piles along the bottom." />
+        <h2>Canvas</h2>
+        <p>Previews on a desk. Drag one aside. Open it only when you mean to.</p>
+      </a>
+    </li>
+    <li>
+      <a class="variant-tile" href={`${base}gmail-chrome/`}>
+        <img src={`${base}shots/gmail.png`} width="1122" height="585" alt="The same desk inside a familiar mail window with Compose and Inbox." />
+        <h2>Gmail chrome</h2>
+        <p>The same desk inside the mail window you already know.</p>
+      </a>
+    </li>
+    <li>
+      <a class="variant-tile" href={`${base}components/`}>
+        <img src={`${base}shots/blocks.png`} width="1122" height="585" alt="Sentiment badges, a message preview, and a sender pile." />
+        <h2>Building blocks</h2>
+        <p>The badge, the card, the pile, and the tray, one at a time.</p>
+      </a>
+    </li>
+  </ul>
+  <p class="related">
+    <a href="https://hci-nerdz.github.io/blog/attention-is-not-inventory/">Essay</a>
+    ·
+    <a href="https://hci-nerdz.github.io/docs/hci-nerdz/piles/">Docs</a>
+    ·
+    <a href="https://github.com/Desktop-Tooling/piles">Desktop app</a>
+  </p>
 </DemoLayout>

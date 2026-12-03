@@ -1,5 +1,62 @@
 ---
-const { title = 'Piles' } = Astro.props;
+import '@hci-nerdz/piles-web-vanilla/styles.css';
+import '../styles/site.css';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Variant label. Omit on the selector home. */
+  crumb?: string;
+}
+
+const { title, description, crumb } = Astro.props;
+const base = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+const origin = 'https://hci-nerdz.github.io';
+const pageUrl = new URL(Astro.url.pathname, origin).href;
+const homeUrl = new URL(base, origin).href;
+const crumbs = [
+  { name: 'HCI Nerdz', url: `${origin}/` },
+  { name: 'Demos', url: `${origin}/demos/` },
+  { name: 'Piles', url: homeUrl },
+];
+if (crumb) crumbs.push({ name: crumb, url: pageUrl });
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      name: title,
+      description,
+      url: pageUrl,
+      isPartOf: { '@type': 'WebSite', name: 'HCI Nerdz', url: `${origin}/` },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: crumbs.map((c, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: c.name,
+        item: c.url,
+      })),
+    },
+    ...(crumb
+      ? []
+      : [
+          {
+            '@type': 'SoftwareApplication',
+            name: 'Piles',
+            applicationCategory: 'CommunicationApplication',
+            operatingSystem: 'Web',
+            description,
+            url: homeUrl,
+            offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+          },
+        ]),
+  ],
+};
 ---
 
 <!doctype html>
@@ -7,83 +64,180 @@ const { title = 'Piles' } = Astro.props;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title} · HCI Nerdz</title>
-    <link rel="stylesheet" href={`${import.meta.env.BASE_URL}piles.css`} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
+    <link rel="canonical" href={pageUrl} />
+    <link rel="sitemap" type="application/xml" title="Sitemap" href={`${base}sitemap.xml`} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)}></script>
+    <script is:inline>
+      (function () {
+        try {
+          var saved = localStorage.getItem('piles-demo-theme');
+          var theme =
+            saved === 'light' || saved === 'dark'
+              ? saved
+              : matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light';
+          document.documentElement.dataset.theme = theme;
+          document.documentElement.style.colorScheme = theme;
+        } catch (e) {}
+      })();
+    </script>
   </head>
-  <body>
-    <header class="demo-hero">
-      <p class="eyebrow">
+  <body data-ui-check-page="document">
+    <header class="site-head">
+      <nav class="identity-strip" aria-label="Demo identity">
         <a href="https://hci-nerdz.github.io/">HCI Nerdz</a>
-        · Attention &amp; inbox
-      </p>
-      <h1>{title}</h1>
-      <p class="tagline">Canvas email with sentiment signals — nobody will see it coming.</p>
-      <nav class="demo-nav">
-        <a href={`${import.meta.env.BASE_URL}`}>Demo</a>
-        <a href={`${import.meta.env.BASE_URL}gmail-chrome/`}>Gmail chrome</a>
-        <a href={`${import.meta.env.BASE_URL}components/`}>Components</a>
-        <a href="https://github.com/HCI-Nerdz/piles">Repo</a>
+        <span class="identity-sep" aria-hidden="true">/</span>
+        <a href="https://hci-nerdz.github.io/demos/">Demos</a>
+        <span class="identity-sep" aria-hidden="true">/</span>
+        {
+          crumb ? (
+            <a href={base}>Piles</a>
+          ) : (
+            <span aria-current="page">Piles</span>
+          )
+        }
+        {
+          crumb && (
+            <>
+              <span class="identity-sep" aria-hidden="true">
+                /
+              </span>
+              <span aria-current="page">{crumb}</span>
+            </>
+          )
+        }
       </nav>
+      <button
+        type="button"
+        class="theme-toggle"
+        data-theme-toggle
+        aria-label="Switch to dark mode"
+        aria-pressed="false"
+      >
+        <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" fill="currentColor"></circle>
+          <path
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            d="M12 3v2M12 19v2M3 12h2M19 12h2M5.64 5.64l1.41 1.41M16.95 16.95l1.41 1.41M5.64 18.36l1.41-1.41M16.95 7.05l1.41-1.41"
+          ></path>
+        </svg>
+        <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="currentColor" d="M14.3 3.2a8.6 8.6 0 1 0 6.5 13.3 7.1 7.1 0 0 1-6.5-13.3z"></path>
+        </svg>
+        <span class="sr-only">Switch to dark mode</span>
+      </button>
     </header>
-    <main class="demo-main">
+    <p class="vcs-row">
+      <a class="vcs-mark" href="https://github.com/HCI-Nerdz/piles" aria-label="Piles on GitHub">
+        <svg viewBox="0 0 98 96" width="28" height="28" aria-hidden="true">
+          <path
+            fill="currentColor"
+            fill-rule="evenodd"
+            d="M48.854 0C21.839 0 0 22 0 49.217c0 21.756 13.993 40.172 33.405 46.69 2.427.49 3.316-1.059 3.316-2.362 0-1.141-.08-5.052-.08-9.127-13.59 2.934-16.42-5.867-16.42-5.867-2.184-5.704-5.42-7.17-5.42-7.17-4.448-3.015.324-3.015.324-3.015 4.934.326 7.523 5.052 7.523 5.052 4.367 7.496 11.404 5.378 14.235 4.074.404-3.178 1.699-5.378 3.074-6.6-10.839-1.141-22.243-5.378-22.243-24.283 0-5.378 1.94-9.778 5.014-13.2-.485-1.222-2.184-6.275.486-13.038 0 0 4.125-1.304 13.426 5.052a46.97 46.97 0 0 1 12.214-1.63c4.125 0 8.33.571 12.213 1.63 9.302-6.356 13.427-5.052 13.427-5.052 2.67 6.763.97 11.816.485 13.038 3.155 3.422 5.015 7.822 5.015 13.2 0 18.905-11.404 23.06-22.324 24.283 1.78 1.548 3.316 4.481 3.316 9.126 0 6.6-.08 11.897-.08 13.526 0 1.304.89 2.853 3.316 2.364 19.412-6.52 33.405-24.935 33.405-46.691C97.707 22 75.788 0 48.854 0z"
+          ></path>
+        </svg>
+      </a>
+    </p>
+    <main class="page">
       <slot />
     </main>
+    <script is:inline>
+      (function () {
+        var key = 'piles-demo-theme';
+        function systemTheme() {
+          return matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        function apply(theme) {
+          document.documentElement.dataset.theme = theme;
+          document.documentElement.style.colorScheme = theme;
+          var toDark = theme !== 'dark';
+          var label = toDark ? 'Switch to dark mode' : 'Switch to light mode';
+          document.querySelectorAll('[data-theme-toggle]').forEach(function (btn) {
+            btn.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
+            btn.setAttribute('aria-label', label);
+            var sr = btn.querySelector('.sr-only');
+            if (sr) sr.textContent = label;
+          });
+        }
+        apply(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
+        matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () {
+          try {
+            localStorage.removeItem(key);
+          } catch (e) {}
+          apply(systemTheme());
+        });
+        document.addEventListener('click', function (e) {
+          var btn = e.target && e.target.closest && e.target.closest('[data-theme-toggle]');
+          if (!btn) return;
+          var next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+          try {
+            localStorage.setItem(key, next);
+          } catch (err) {}
+          apply(next);
+        });
+      })();
+    </script>
+    <script>
+      const base = import.meta.env.BASE_URL.endsWith('/')
+        ? import.meta.env.BASE_URL
+        : `${import.meta.env.BASE_URL}/`;
+      const origin = 'https://hci-nerdz.github.io';
+      const routes = {
+        home: new URL(base, origin).href,
+        canvas: new URL(`${base}canvas/`, origin).href,
+        gmail: new URL(`${base}gmail-chrome/`, origin).href,
+        blocks: new URL(`${base}components/`, origin).href,
+        docs: 'https://hci-nerdz.github.io/docs/hci-nerdz/piles/',
+        essay: 'https://hci-nerdz.github.io/blog/attention-is-not-inventory/',
+      };
+      const mc = (document as Document & {
+        modelContext?: {
+          registerTool: (tool: {
+            name: string;
+            description: string;
+            inputSchema: Record<string, unknown>;
+            execute: (args: Record<string, unknown>) => string;
+          }) => void;
+        };
+      }).modelContext;
+      if (mc) {
+        mc.registerTool({
+          name: 'get_site_entrypoints',
+          description:
+            'Canonical URLs for the Piles demo home, the canvas desk, Gmail chrome, building blocks, the essay, and the docs.',
+          inputSchema: { type: 'object', properties: {} },
+          execute: () => JSON.stringify(routes),
+        });
+        mc.registerTool({
+          name: 'navigate_demo',
+          description: 'Open a Piles demo page: home, canvas, gmail, or blocks.',
+          inputSchema: {
+            type: 'object',
+            properties: { page: { type: 'string', enum: ['home', 'canvas', 'gmail', 'blocks'] } },
+            required: ['page'],
+          },
+          execute: ({ page }) => {
+            const key = String(page ?? 'home');
+            const href =
+              key === 'canvas'
+                ? routes.canvas
+                : key === 'gmail'
+                  ? routes.gmail
+                  : key === 'blocks'
+                    ? routes.blocks
+                    : routes.home;
+            window.location.assign(href);
+            return JSON.stringify({ navigatedTo: href });
+          },
+        });
+      }
+    </script>
   </body>
 </html>
-
-<style>
-  :global(body) {
-    margin: 0;
-    font-family: "Segoe UI", system-ui, sans-serif;
-    background: #0f172a;
-    color: #e2e8f0;
-  }
-  .demo-hero {
-    padding: 1.25rem 1.5rem 0.75rem;
-    border-bottom: 1px solid #334155;
-  }
-  .eyebrow {
-    margin: 0 0 0.35rem;
-    font-size: 0.82rem;
-    color: #94a3b8;
-  }
-  .eyebrow a {
-    color: #93c5fd;
-  }
-  h1 {
-    margin: 0;
-    font-size: 1.75rem;
-  }
-  .tagline {
-    margin: 0.35rem 0 0.75rem;
-    color: #94a3b8;
-  }
-  .demo-nav {
-    display: flex;
-    gap: 1rem;
-    font-size: 0.88rem;
-  }
-  .demo-nav a {
-    color: #93c5fd;
-  }
-  .demo-main {
-    padding: 1rem 1.5rem 2rem;
-  }
-  :global(.lede) {
-    color: #94a3b8;
-    max-width: 42rem;
-  }
-  :global(.catalog-section) {
-    margin-bottom: 2rem;
-  }
-  :global(.catalog-section h2) {
-    font-size: 1.1rem;
-    margin-bottom: 0.65rem;
-  }
-  :global(.catalog-stage) {
-    background: #f6f8fc;
-    border-radius: 0.65rem;
-    padding: 1rem;
-    color: #1f2937;
-  }
-</style>

@@ -2,7 +2,6 @@ import type { PilesController } from '@hci-nerdz/piles-controller';
 import { landingMessages, pileMessages, sortedMessages } from '@hci-nerdz/piles-controller';
 import {
   advancedSearchPanelEl,
-  canvasMinimapEl,
   canvasSurfaceEl,
   gridLayoutEl,
   layoutModeToggleEl,
@@ -17,6 +16,8 @@ export interface MountPilesOptions {
   root: HTMLElement;
   controller: PilesController;
   providerChrome?: boolean;
+  /** Demo desks stay on the composed picture instead of aging every note into a pile. */
+  freezeLifecycle?: boolean;
 }
 
 export function mountPilesApp(opts: MountPilesOptions): () => void {
@@ -42,6 +43,7 @@ export function mountPilesApp(opts: MountPilesOptions): () => void {
         state.simpleQuery,
         (q) => controller.dispatch({ type: 'setSimpleQuery', query: q }),
         () => controller.dispatch({ type: 'toggleAdvancedSearch' }),
+        state.showAdvancedSearch,
       ),
       sentimentLegendEl(),
     );
@@ -78,25 +80,26 @@ export function mountPilesApp(opts: MountPilesOptions): () => void {
           piles: [],
           pileMessages: () => [],
           selectedId: state.selectedMessageId,
+          showSorted: false,
           onOpen: (id) => controller.dispatch({ type: 'openMessage', messageId: id }),
           onMove: (id, x, y) =>
             controller.dispatch({ type: 'moveMessage', messageId: id, canvas: { x, y } }),
           onSelect: (id) => controller.dispatch({ type: 'bringToFront', messageId: id }),
           onExpandPile: () => {},
         });
-        nested.querySelector('.piles-canvas-surface')?.append(
-          canvasMinimapEl(state.nestedCanvas.messages, (id) => {
-            controller.dispatch({ type: 'selectMessage', messageId: id });
-          }),
-        );
-        contentArea.replaceChildren(nested);
+        const pile = state.doc.piles.find((p) => p.id === state.expandedPileId);
+        const bar = document.createElement('div');
+        bar.className = 'piles-nested-bar';
+        const back = document.createElement('button');
+        back.type = 'button';
+        back.className = 'piles-back';
+        back.textContent = 'Inbox';
+        back.addEventListener('click', () => controller.dispatch({ type: 'closeNestedCanvas' }));
+        const title = document.createElement('strong');
+        title.textContent = pile?.label ?? 'Pile';
+        bar.append(back, title);
+        contentArea.replaceChildren(bar, nested);
       } else {
-        canvas.querySelector('.piles-canvas-surface')?.append(
-          canvasMinimapEl(landing, (id) => {
-            controller.dispatch({ type: 'selectMessage', messageId: id });
-            controller.dispatch({ type: 'openMessage', messageId: id });
-          }),
-        );
         contentArea.replaceChildren(canvas);
       }
     } else {
@@ -123,9 +126,7 @@ export function mountPilesApp(opts: MountPilesOptions): () => void {
       const msg = state.doc.messages.find((m) => m.id === state.selectedMessageId);
       if (msg) {
         const split = document.createElement('div');
-        split.style.display = 'grid';
-        split.style.gridTemplateColumns = '1fr 22rem';
-        split.style.minHeight = '18rem';
+        split.className = 'piles-read-split';
         split.append(main, messageViewEl(msg));
         root.replaceChildren(toolbar, tray, split);
         return;
@@ -143,10 +144,10 @@ export function mountPilesApp(opts: MountPilesOptions): () => void {
     : root;
   opts.root.replaceChildren(mounted);
 
-  const tick = window.setInterval(() => controller.tick(), 60_000);
+  const tick = opts.freezeLifecycle ? 0 : window.setInterval(() => controller.tick(), 60_000);
   return () => {
     unsub();
-    clearInterval(tick);
+    if (tick) clearInterval(tick);
   };
 }
 

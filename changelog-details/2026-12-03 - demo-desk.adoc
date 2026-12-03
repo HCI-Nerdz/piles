@@ -1,0 +1,7 @@
+= 2026-12-03
+
+== Demo desk you can see
+
+The GitHub Pages demo rendered the mail desk as bare text on a dark page. `public/piles.css` began with an `@import` of `@hci-nerdz/piles-web-vanilla/styles.css`. Browsers cannot resolve that package path, so the canvas, cards, tray, and sentiment colors never loaded.
+
+The demo site now bundles those styles with the page. The home page introduces the idea in plain language and links to three views: the canvas desk, the same desk inside familiar mail chrome, and the separate pieces (color, preview, pile, tray). Opening a sender pile has a way back to the inbox, and a drag no longer also opens the note.

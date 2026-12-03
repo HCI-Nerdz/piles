@@ -9,7 +9,7 @@
     "sentiment": "bad",
     "urgency": "soon",
     "important": true,
-    "canvas": { "x": 120, "y": 80, "rotation": -2.5, "zIndex": 4 },
+    "canvas": { "x": 28, "y": 28, "rotation": -2.2, "zIndex": 4 },
     "lifecycle": "landing",
     "landedAt": "2026-08-19T14:22:00.000Z"
   },
@@ -23,9 +23,26 @@
     "sentiment": "mostly_good",
     "urgency": "none",
     "important": false,
-    "canvas": { "x": 340, "y": 140, "rotation": 1.8, "zIndex": 3 },
-    "lifecycle": "landing",
+    "canvas": { "x": 80, "y": 70, "rotation": -1.4, "zIndex": 2 },
+    "lifecycle": "sorted",
     "landedAt": "2026-08-19T13:05:00.000Z",
+    "sortedAt": "2026-08-19T13:20:00.000Z",
+    "pileId": "pile-github"
+  },
+  {
+    "id": "msg-github-ci",
+    "sender": { "name": "GitHub", "domain": "notifications.github.com", "username": "noreply" },
+    "subject": "[HCI-Nerdz/piles] CI failed on canvas layout",
+    "previewText": "The Windows job failed typecheck. Open the run when you have a minute.",
+    "bodyText": "CI failed on the canvas layout branch.\n\nWindows job: typecheck error in the demo adapter.",
+    "receivedAt": "2026-08-19T12:40:00.000Z",
+    "sentiment": "mostly_bad",
+    "urgency": "soon",
+    "important": false,
+    "canvas": { "x": 280, "y": 120, "rotation": 1.6, "zIndex": 3 },
+    "lifecycle": "sorted",
+    "landedAt": "2026-08-19T12:40:00.000Z",
+    "sortedAt": "2026-08-19T12:55:00.000Z",
     "pileId": "pile-github"
   },
   {
@@ -38,7 +55,7 @@
     "sentiment": "neutral",
     "urgency": "now",
     "important": true,
-    "canvas": { "x": 520, "y": 60, "rotation": -1.2, "zIndex": 5 },
+    "canvas": { "x": 300, "y": 18, "rotation": -1.1, "zIndex": 5 },
     "lifecycle": "landing",
     "landedAt": "2026-08-19T14:45:00.000Z"
   },
@@ -52,7 +69,7 @@
     "sentiment": "bad",
     "urgency": "none",
     "important": true,
-    "canvas": { "x": 180, "y": 260, "rotation": 3.1, "zIndex": 2 },
+    "canvas": { "x": 64, "y": 210, "rotation": 2.4, "zIndex": 2 },
     "lifecycle": "landing",
     "landedAt": "2026-08-19T12:30:00.000Z"
   },
@@ -80,7 +97,7 @@
     "sentiment": "good",
     "urgency": "now",
     "important": true,
-    "canvas": { "x": 640, "y": 200, "rotation": 2.4, "zIndex": 6 },
+    "canvas": { "x": 340, "y": 168, "rotation": 1.8, "zIndex": 6 },
     "lifecycle": "landing",
     "landedAt": "2026-08-19T11:15:00.000Z"
   }

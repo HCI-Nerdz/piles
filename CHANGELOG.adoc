@@ -1,6 +1,20 @@
 = Changelog
+:toc:
+:toclevels: 3
 
-== Unreleased
+== 2026-12-03
 
-* Initial Piles monorepo: core, controller, sentiment, web components, Astro demo, Avalonia *UI library*
+The published demo was a header over an unstyled page.
+
+=== Demo desk you can see
+
+* Product styles now ship with the page. The old stylesheet imported a package path the browser cannot resolve, so the desk never appeared.
+* The home page is a chooser for the canvas, Gmail chrome, and the building blocks. Each desk explains what the colors, glow, and sender piles are for.
+* Detail: link:changelog-details/2026-12-03%20-%20demo-desk.adoc[Demo desk you can see]
+
+== 2026-08-19
+
+=== First monorepo
+
+* Initial Piles monorepo: core, controller, sentiment, web components, Astro demo, Avalonia UI library
 * Daily-driver app moved to link:https://github.com/Desktop-Tooling/piles[Desktop-Tooling/piles]

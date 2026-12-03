@@ -4,9 +4,16 @@ import { SENTIMENT_COLORS, SENTIMENT_LABELS } from '@hci-nerdz/piles-core';
 export function sentimentBadgeEl(sentiment: Sentiment): HTMLElement {
   const el = document.createElement('span');
   el.className = 'piles-sentiment-badge';
+  el.dataset.sentiment = sentiment;
   el.textContent = SENTIMENT_LABELS[sentiment];
   el.style.background = SENTIMENT_COLORS[sentiment];
   return el;
+}
+
+function monogram(label: string): string {
+  const parts = label.split(/\s+/).filter(Boolean);
+  const letters = parts.length > 1 ? `${parts[0]![0]}${parts[1]![0]}` : label.slice(0, 2);
+  return letters.toUpperCase();
 }
 
 export function urgencyClasses(urgency: Urgency): string[] {
@@ -21,6 +28,8 @@ export interface PreviewCardOptions {
   onOpen?: (id: string) => void;
   draggable?: boolean;
   onDragEnd?: (id: string, x: number, y: number) => void;
+  /** When false, a sorted note stays fully readable (opened pile). */
+  showSorted?: boolean;
 }
 
 export function messagePreviewCardEl(opts: PreviewCardOptions): HTMLElement {
@@ -28,13 +37,14 @@ export function messagePreviewCardEl(opts: PreviewCardOptions): HTMLElement {
   const card = document.createElement('article');
   card.className = [
     'piles-preview-card',
-    m.lifecycle === 'sorted' ? 'is-sorted' : '',
+    opts.showSorted !== false && m.lifecycle === 'sorted' ? 'is-sorted' : '',
     m.important ? 'is-important' : '',
     opts.selected ? 'is-selected' : '',
     ...urgencyClasses(m.urgency),
   ]
     .filter(Boolean)
     .join(' ');
+  card.setAttribute('aria-label', `${m.sender.name}: ${m.subject}`);
   card.dataset.messageId = m.id;
   card.style.borderColor = SENTIMENT_COLORS[m.sentiment];
   card.style.left = `${m.canvas.x}px`;
@@ -59,8 +69,14 @@ export function messagePreviewCardEl(opts: PreviewCardOptions): HTMLElement {
 
   card.append(header, subject, snippet);
 
+  let dragged = false;
+
   card.addEventListener('click', (e) => {
     e.stopPropagation();
+    if (dragged) {
+      dragged = false;
+      return;
+    }
     opts.onOpen?.(m.id);
   });
 
@@ -72,18 +88,21 @@ export function messagePreviewCardEl(opts: PreviewCardOptions): HTMLElement {
 
     card.addEventListener('pointerdown', (e) => {
       if (e.button !== 0) return;
+      dragged = false;
       startX = e.clientX;
       startY = e.clientY;
       originX = m.canvas.x;
       originY = m.canvas.y;
       card.setPointerCapture(e.pointerId);
       card.style.cursor = 'grabbing';
+      card.style.zIndex = '1000';
     });
 
     card.addEventListener('pointermove', (e) => {
       if (!card.hasPointerCapture(e.pointerId)) return;
       const dx = e.clientX - startX;
       const dy = e.clientY - startY;
+      if (Math.hypot(dx, dy) > 4) dragged = true;
       card.style.left = `${originX + dx}px`;
       card.style.top = `${originY + dy}px`;
     });
@@ -92,6 +111,7 @@ export function messagePreviewCardEl(opts: PreviewCardOptions): HTMLElement {
       if (!card.hasPointerCapture(e.pointerId)) return;
       card.releasePointerCapture(e.pointerId);
       card.style.cursor = 'grab';
+      if (!dragged) return;
       const dx = e.clientX - startX;
       const dy = e.clientY - startY;
       opts.onDragEnd?.(m.id, originX + dx, originY + dy);
@@ -110,39 +130,42 @@ export interface PileStackOptions {
 export function pileStackEl(opts: PileStackOptions): HTMLElement {
   const stack = document.createElement('div');
   stack.className = 'piles-pile-stack';
-  stack.style.left = `${120 + (opts.pile.id.length % 5) * 140}px`;
-  stack.style.top = `${380 + (opts.pile.id.length % 3) * 40}px`;
+  stack.tabIndex = 0;
+  stack.setAttribute('role', 'button');
+  stack.setAttribute('aria-label', `${opts.pile.label}, ${opts.messages.length} sorted`);
 
-  const visible = opts.messages.slice(-10);
+  const visible = opts.messages.slice(-3);
   visible.forEach((m, i) => {
-    const card = messagePreviewCardEl({ message: m });
-    card.style.left = `${i * 4}px`;
-    card.style.top = `${i * 3}px`;
-    card.style.transform = `rotate(${(i % 5 - 2) * 1.2}deg)`;
+    const card = messagePreviewCardEl({ message: m, showSorted: false });
+    card.style.left = `${i * 6}px`;
+    card.style.top = `${i * 4}px`;
+    card.style.transform = `rotate(${(i % 3 - 1) * 2}deg)`;
     card.style.zIndex = String(i + 1);
     stack.append(card);
   });
 
   const cover = document.createElement('div');
   cover.className = 'piles-pile-cover';
-  if (opts.pile.logoUrl) {
-    const img = document.createElement('img');
-    img.src = opts.pile.logoUrl;
-    img.alt = opts.pile.label;
-    img.width = 32;
-    img.height = 32;
-    cover.append(img);
-  }
+  const mark = document.createElement('span');
+  mark.className = 'piles-pile-mark';
+  mark.textContent = monogram(opts.pile.label);
   const label = document.createElement('div');
   label.textContent = opts.pile.label;
-  cover.append(label);
+  cover.append(mark, label);
 
   const count = document.createElement('span');
   count.className = 'piles-pile-count';
   count.textContent = String(opts.messages.length);
 
   stack.append(cover, count);
-  stack.addEventListener('click', () => opts.onExpand?.(opts.pile.id));
+  const open = () => opts.onExpand?.(opts.pile.id);
+  stack.addEventListener('click', open);
+  stack.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      open();
+    }
+  });
   return stack;
 }
 
@@ -155,6 +178,7 @@ export interface CanvasSurfaceOptions {
   onMove: (id: string, x: number, y: number) => void;
   onSelect: (id: string) => void;
   onExpandPile: (pileId: string) => void;
+  showSorted?: boolean;
 }
 
 export function canvasSurfaceEl(opts: CanvasSurfaceOptions): HTMLElement {
@@ -170,26 +194,38 @@ export function canvasSurfaceEl(opts: CanvasSurfaceOptions): HTMLElement {
         message: m,
         selected: m.id === opts.selectedId,
         draggable: true,
+        showSorted: opts.showSorted,
         onOpen: opts.onOpen,
-        onDragEnd: opts.onMove,
-      }),
-    );
-    surface.addEventListener('click', () => opts.onSelect(m.id));
-  }
-
-  for (const pile of opts.piles) {
-    const msgs = opts.pileMessages(pile.id);
-    if (msgs.length === 0) continue;
-    surface.append(
-      pileStackEl({
-        pile,
-        messages: msgs,
-        onExpand: opts.onExpandPile,
+        onDragEnd: (id, x, y) => {
+          opts.onMove(id, x, y);
+          opts.onSelect(id);
+        },
       }),
     );
   }
 
   wrap.append(surface);
+
+  const piles = opts.piles.filter((pile) => opts.pileMessages(pile.id).length > 0);
+  if (piles.length > 0) {
+    const shelf = document.createElement('div');
+    shelf.className = 'piles-shelf';
+    const caption = document.createElement('p');
+    caption.className = 'piles-shelf-label';
+    caption.textContent = 'Sorted by sender';
+    shelf.append(caption);
+    for (const pile of piles) {
+      shelf.append(
+        pileStackEl({
+          pile,
+          messages: opts.pileMessages(pile.id),
+          onExpand: opts.onExpandPile,
+        }),
+      );
+    }
+    wrap.append(shelf);
+  }
+
   return wrap;
 }
 
@@ -225,37 +261,34 @@ export function tabTrayEl(opts: TabTrayOptions): HTMLElement {
   tray.className = 'piles-tray';
   const heading = document.createElement('strong');
   heading.textContent = 'Active';
-  heading.style.fontSize = '0.75rem';
+  heading.style.fontSize = '0.85rem';
   heading.style.color = 'var(--piles-muted)';
   tray.append(heading);
 
   if (opts.tabs.length === 0) {
     const empty = document.createElement('p');
     empty.textContent = 'Open a message to add it here.';
-    empty.style.fontSize = '0.75rem';
+    empty.style.fontSize = '0.9rem';
     empty.style.color = 'var(--piles-muted)';
     tray.append(empty);
   }
 
   for (const tab of opts.tabs) {
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = `piles-tray-tab${tab.messageId === opts.selectedId ? ' is-active' : ''}`;
-    const label = document.createElement('span');
-    label.textContent = tab.label;
-    const kind = document.createElement('small');
-    kind.textContent = tab.kind;
+    const row = document.createElement('div');
+    row.className = `piles-tray-tab${tab.messageId === opts.selectedId ? ' is-active' : ''}`;
+    const open = document.createElement('button');
+    open.type = 'button';
+    open.className = 'piles-tray-open';
+    open.textContent = tab.label;
+    open.addEventListener('click', () => opts.onSelect(tab.messageId));
     const dismiss = document.createElement('button');
     dismiss.type = 'button';
     dismiss.className = 'piles-tray-dismiss';
+    dismiss.setAttribute('aria-label', `Close ${tab.label}`);
     dismiss.textContent = '×';
-    dismiss.addEventListener('click', (e) => {
-      e.stopPropagation();
-      opts.onDismiss(tab.id);
-    });
-    btn.append(label, dismiss, kind);
-    btn.addEventListener('click', () => opts.onSelect(tab.messageId));
-    tray.append(btn);
+    dismiss.addEventListener('click', () => opts.onDismiss(tab.id));
+    row.append(open, dismiss);
+    tray.append(row);
   }
   return tray;
 }
@@ -271,6 +304,7 @@ export function layoutModeToggleEl(
     btn.type = 'button';
     btn.textContent = m === 'canvas' ? 'Canvas' : 'Grid';
     btn.className = m === mode ? 'is-active' : '';
+    btn.setAttribute('aria-pressed', m === mode ? 'true' : 'false');
     btn.addEventListener('click', () => onChange(m));
     wrap.append(btn);
   }
@@ -281,17 +315,21 @@ export function searchBarEl(
   simple: string,
   onSimple: (q: string) => void,
   onToggleAdvanced: () => void,
+  advancedOpen = false,
 ): HTMLElement {
   const wrap = document.createElement('div');
   wrap.className = 'piles-search';
   const input = document.createElement('input');
   input.type = 'search';
-  input.placeholder = 'Search mail…';
+  input.placeholder = 'Search mail';
+  input.setAttribute('aria-label', 'Search mail');
   input.value = simple;
   input.addEventListener('input', () => onSimple(input.value));
   const adv = document.createElement('button');
   adv.type = 'button';
-  adv.textContent = 'Advanced';
+  adv.className = `piles-text-btn${advancedOpen ? ' is-active' : ''}`;
+  adv.textContent = 'Filters';
+  adv.setAttribute('aria-expanded', advancedOpen ? 'true' : 'false');
   adv.addEventListener('click', onToggleAdvanced);
   wrap.append(input, adv);
   return wrap;
@@ -300,11 +338,10 @@ export function searchBarEl(
 export function advancedSearchPanelEl(query: string, onQuery: (q: string) => void): HTMLElement {
   const panel = document.createElement('div');
   panel.className = 'piles-advanced-panel';
-  panel.innerHTML = `<strong>Advanced search</strong> — use <code>from:*@github.com</code> <code>subject:*APY*</code> <code>sentiment:bad</code>`;
+  panel.innerHTML = `<strong>Filters</strong> — <code>from:*@github.com</code> <code>subject:*APY*</code> <code>sentiment:bad</code>`;
   const input = document.createElement('input');
   input.type = 'text';
-  input.style.width = '100%';
-  input.style.marginTop = '0.35rem';
+  input.setAttribute('aria-label', 'Filter pattern');
   input.value = query;
   input.placeholder = 'from:*@chase.com subject:*APY*';
   input.addEventListener('input', () => onQuery(input.value));
@@ -351,17 +388,15 @@ export function providerChromeShellEl(content: HTMLElement, title = 'Mail'): HTM
 export function messageViewEl(m: MessagePreview): HTMLElement {
   const view = document.createElement('article');
   view.className = 'piles-message-view';
-  view.innerHTML = `<h2>${escapeHtml(m.subject)}</h2><div class="meta">${escapeHtml(m.sender.name)} · ${escapeHtml(m.sender.domain)}</div>`;
+  const heading = document.createElement('h2');
+  heading.textContent = m.subject;
+  const meta = document.createElement('div');
+  meta.className = 'meta';
+  meta.textContent = `${m.sender.name} · ${m.sender.domain}`;
   const body = document.createElement('pre');
-  body.style.whiteSpace = 'pre-wrap';
-  body.style.fontFamily = 'inherit';
   body.textContent = m.bodyText ?? m.previewText;
-  view.append(body, sentimentBadgeEl(m.sentiment));
+  view.append(heading, sentimentBadgeEl(m.sentiment), meta, body);
   return view;
-}
-
-function escapeHtml(s: string): string {
-  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
 export function canvasMinimapEl(
@@ -376,9 +411,10 @@ export function canvasMinimapEl(
     const dot = document.createElement('button');
     dot.type = 'button';
     dot.className = 'piles-minimap-dot';
-    dot.style.left = `${(m.canvas.x / maxX) * 90 + 5}%`;
-    dot.style.top = `${(m.canvas.y / maxY) * 80 + 10}%`;
-    dot.title = m.subject;
+    dot.style.left = `${(m.canvas.x / maxX) * 80 + 10}%`;
+    dot.style.top = `${(m.canvas.y / maxY) * 70 + 15}%`;
+    dot.style.background = SENTIMENT_COLORS[m.sentiment];
+    dot.setAttribute('aria-label', m.subject);
     dot.addEventListener('click', () => onJump(m.id));
     map.append(dot);
   }

@@ -13,6 +13,8 @@ link:https://hci-nerdz.github.io/piles/[Try the demo]
 link:https://hci-nerdz.github.io/docs/hci-nerdz/piles.html[Explore the docs]
 ·
 link:https://github.com/HCI-Nerdz/piles/issues[Report Bug]
+·
+link:CHANGELOG.adoc[Changelog]
 
 == About
 

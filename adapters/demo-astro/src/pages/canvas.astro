@@ -1,0 +1,27 @@
+---
+import DemoLayout from '../layouts/DemoLayout.astro';
+import PilesDemo from '../components/solid/PilesDemo';
+
+const description =
+  'Loose mail sits on a desk. A colored edge is the sentiment, a glow means it needs you soon, and glanced mail stacks by sender.';
+---
+
+<DemoLayout title="Canvas · Piles · HCI Nerdz" description={description} crumb="Canvas">
+  <h1>Canvas</h1>
+  <p class="lede">
+    Loose notes are mail you have not sorted yet. A colored edge is how the note feels. A glow
+    means it needs you soon, whether the news is good or bad. A dashed ring marks a note that
+    wants a decision. The row along the bottom is sender piles — mail you have already glanced at, stacked
+    instead of listed. Open a note and it stays in the tray. Nothing else loads. Open a pile when
+    you want that sender’s stack, then come back to the inbox.
+  </p>
+  <div class="facsimile-bezel">
+    <div class="window-caption">
+      <span class="window-name">Piles</span>
+      <span class="window-controls" aria-hidden="true"><i></i><i></i><i></i></span>
+    </div>
+    <div class="window-body">
+      <PilesDemo client:load providerChrome={false} />
+    </div>
+  </div>
+</DemoLayout>

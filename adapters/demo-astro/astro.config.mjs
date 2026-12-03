@@ -3,7 +3,7 @@ import solid from '@astrojs/solid-js';
 
 export default defineConfig({
   site: 'https://hci-nerdz.github.io',
-  base: '/piles',
+  base: '/piles/',
   trailingSlash: 'always',
   integrations: [solid({ include: ['**/solid/**'] })],
 });

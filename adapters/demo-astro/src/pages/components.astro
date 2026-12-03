@@ -1,8 +1,16 @@
 ---
 import DemoLayout from '../layouts/DemoLayout.astro';
 import ComponentCatalog from '../components/solid/ComponentCatalog';
+
+const description =
+  'The pieces of a piles desk: sentiment color, a message preview, a sender pile, and the tray of mail you chose to open.';
 ---
 
-<DemoLayout title="Components">
+<DemoLayout title="Building blocks · Piles · HCI Nerdz" description={description} crumb="Building blocks">
+  <h1>Building blocks</h1>
+  <p class="lede">
+    These are the pieces the desk is made of. Sentiment is a color you can name. A preview is the
+    note itself. A pile is one sender, stacked. The tray is only the mail you chose to open.
+  </p>
   <ComponentCatalog client:load />
 </DemoLayout>

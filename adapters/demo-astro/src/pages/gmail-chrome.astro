@@ -1,9 +1,25 @@
 ---
 import DemoLayout from '../layouts/DemoLayout.astro';
 import PilesDemo from '../components/solid/PilesDemo';
+
+const description =
+  'The piles desk inside familiar mail chrome: Compose and Inbox stay put, and the message list becomes the canvas.';
 ---
 
-<DemoLayout title="Gmail chrome">
-  <p class="lede">Piles integrated into familiar mail chrome — sentiment borders on the canvas instead of a flat list.</p>
-  <PilesDemo client:load providerChrome={true} />
+<DemoLayout title="Gmail chrome · Piles · HCI Nerdz" description={description} crumb="Gmail chrome">
+  <h1>Gmail chrome</h1>
+  <p class="lede">
+    People already know the left side of a mail window: Compose, Inbox, Sent. This keeps that
+    frame and replaces the message list with the desk, so the new behavior sits in a room you
+    already recognize.
+  </p>
+  <div class="facsimile-bezel">
+    <div class="window-caption">
+      <span class="window-name">Gmail</span>
+      <span class="window-controls" aria-hidden="true"><i></i><i></i><i></i></span>
+    </div>
+    <div class="window-body">
+      <PilesDemo client:load providerChrome={true} />
+    </div>
+  </div>
 </DemoLayout>
