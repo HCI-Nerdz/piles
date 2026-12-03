@@ -1,0 +1,10 @@
+name "piles-core"
+description "Piles domain IR — D port (JSON-compatible with TS core)"
+authors "HCI-Nerdz"
+copyright "Copyright © 2026, HCI-Nerdz"
+license "MIT"
+
+configuration "library" {
+  targetType "library"
+  sourcePaths "source"
+}

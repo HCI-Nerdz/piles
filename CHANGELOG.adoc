@@ -1,0 +1,6 @@
+= Changelog
+
+== Unreleased
+
+* Initial Piles monorepo: core, controller, sentiment, web components, Astro demo, Avalonia *UI library*
+* Daily-driver app moved to link:https://github.com/Desktop-Tooling/piles[Desktop-Tooling/piles]

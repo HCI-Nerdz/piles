@@ -1,0 +1,7 @@
+{
+	"fileVersion": 1,
+	"versions": {
+		"avalonia-d": "0.1.0",
+		"piles-core": {"path":"../piles-core"}
+	}
+}

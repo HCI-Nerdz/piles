@@ -1,0 +1,4 @@
+name "piles-workspace"
+description "Piles — canvas email with sentiment signals (D workspace)"
+targetPath "bin"
+workspace "d"

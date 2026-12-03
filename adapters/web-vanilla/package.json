@@ -1,0 +1,20 @@
+{
+  "name": "@hci-nerdz/piles-web-vanilla",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Vanilla DOM renderers for Piles components",
+  "exports": {
+    ".": "./src/index.ts",
+    "./styles.css": "./src/styles.css"
+  },
+  "scripts": {
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@hci-nerdz/piles-core": "workspace:*",
+    "@hci-nerdz/piles-controller": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.3"
+  }
+}

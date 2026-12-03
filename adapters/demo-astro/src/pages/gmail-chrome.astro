@@ -1,0 +1,9 @@
+---
+import DemoLayout from '../layouts/DemoLayout.astro';
+import PilesDemo from '../components/solid/PilesDemo';
+---
+
+<DemoLayout title="Gmail chrome">
+  <p class="lede">Piles integrated into familiar mail chrome — sentiment borders on the canvas instead of a flat list.</p>
+  <PilesDemo client:load providerChrome={true} />
+</DemoLayout>

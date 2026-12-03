@@ -1,0 +1,19 @@
+{
+  "name": "@hci-nerdz/piles-mail-sync",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "IMAP mail sync *contract* for Piles (mock here; real IMAP in Desktop-Tooling/piles)",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@hci-nerdz/piles-core": "workspace:*",
+    "@hci-nerdz/piles-sentiment": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.3"
+  }
+}

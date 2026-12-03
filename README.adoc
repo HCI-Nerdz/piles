@@ -1,0 +1,73 @@
+= piles
+
+Canvas email with sentiment signals — pile-based inbox *UX*: glanceable good/bad news, urgency glow, and a vertical tab tray without autoload.
+
+Part of link:https://github.com/HCI-Nerdz[HCI Nerdz].
+
+The **installed mail client** (IMAP, cache, Avalonia daily driver) is
+link:https://github.com/Desktop-Tooling/piles[Desktop-Tooling/piles].
+This repo owns the pattern, IR, component library, and demos.
+
+link:https://hci-nerdz.github.io/piles/[Try the demo]
+·
+link:https://hci-nerdz.github.io/docs/hci-nerdz/piles.html[Explore the docs]
+·
+link:https://github.com/HCI-Nerdz/piles/issues[Report Bug]
+
+== About
+
+Replace the infinite chronological list with a *desk-like canvas* of message previews:
+
+* Piles stacked by sender/platform (photobook metaphor)
+* Sentiment borders: Good, Mostly Good, Neutral, Mostly Bad, Bad
+* Urgency glow independent of sentiment
+* Vertical tab tray — no autoload next message
+* Canvas ↔ grid layout toggle
+* Advanced search with glob syntax (separate from simple search)
+
+== Architecture
+
+[source]
+----
+packages/core/           domain IR — messages, piles, sentiment types
+packages/controller/     headless lifecycle, tray, canvas state
+packages/sentiment/      heuristic scorer + LLM adapter interface
+packages/mail-sync/      IMAP contract (mock here)
+adapters/web-vanilla/    DOM renderers (canvas + grid)
+adapters/demo-astro/     GitHub Pages demo (Solid islands)
+d/piles-core/            D IR (JSON-compatible)
+d/piles-ui/              Avalonia controls for Desktop-Tooling/piles
+----
+
+== Installation
+
+=== Web demo
+
+[source,powershell]
+----
+pnpm install
+pnpm dev
+----
+
+Demo `base` is `/piles/` for project Pages under `hci-nerdz.github.io`.
+
+=== Desktop app
+
+See link:https://github.com/Desktop-Tooling/piles[Desktop-Tooling/piles] (`dub run` there).
+
+== Packages
+
+|===
+| Package | Role
+
+| `@hci-nerdz/piles-core` | Shared IR
+| `@hci-nerdz/piles-controller` | Headless controller
+| `@hci-nerdz/piles-sentiment` | Sentiment scoring
+| `@hci-nerdz/piles-web-vanilla` | DOM components
+| `@hci-nerdz/piles-web-solid` | Solid bindings
+| `@hci-nerdz/piles-web-react` | React bindings
+|===
+
+== License
+
+MIT

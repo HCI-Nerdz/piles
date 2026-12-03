@@ -1,0 +1,6 @@
+= Moved
+
+The Piles *mail client* lives in
+link:https://github.com/Desktop-Tooling/piles[Desktop-Tooling/piles].
+
+This directory used to hold `piles-app`. Avalonia *controls* remain in `d/piles-ui`.

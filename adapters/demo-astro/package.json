@@ -1,0 +1,26 @@
+{
+  "name": "@hci-nerdz/piles-demo-astro",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Piles Astro + Solid demo site",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "@astrojs/solid-js": "^5.1.0",
+    "@hci-nerdz/piles-controller": "workspace:*",
+    "@hci-nerdz/piles-core": "workspace:*",
+    "@hci-nerdz/piles-web-vanilla": "workspace:*",
+    "@hci-nerdz/piles-web-solid": "workspace:*",
+    "astro": "^5.12.0",
+    "solid-js": "^1.9.7"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "typescript": "^5.8.3"
+  }
+}

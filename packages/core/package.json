@@ -1,0 +1,15 @@
+{
+  "name": "@hci-nerdz/piles-core",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Piles domain IR — messages, piles, canvas, sentiment types",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "check": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.3"
+  }
+}

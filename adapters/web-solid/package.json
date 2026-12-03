@@ -1,0 +1,21 @@
+{
+  "name": "@hci-nerdz/piles-web-solid",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "SolidJS bindings for Piles",
+  "exports": {
+    ".": "./src/index.tsx"
+  },
+  "scripts": {
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@hci-nerdz/piles-controller": "workspace:*",
+    "@hci-nerdz/piles-core": "workspace:*",
+    "@hci-nerdz/piles-web-vanilla": "workspace:*",
+    "solid-js": "^1.9.7"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.3"
+  }
+}

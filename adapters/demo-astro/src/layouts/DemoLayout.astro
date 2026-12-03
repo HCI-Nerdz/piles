@@ -1,0 +1,89 @@
+---
+const { title = 'Piles' } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} · HCI Nerdz</title>
+    <link rel="stylesheet" href={`${import.meta.env.BASE_URL}piles.css`} />
+  </head>
+  <body>
+    <header class="demo-hero">
+      <p class="eyebrow">
+        <a href="https://hci-nerdz.github.io/">HCI Nerdz</a>
+        · Attention &amp; inbox
+      </p>
+      <h1>{title}</h1>
+      <p class="tagline">Canvas email with sentiment signals — nobody will see it coming.</p>
+      <nav class="demo-nav">
+        <a href={`${import.meta.env.BASE_URL}`}>Demo</a>
+        <a href={`${import.meta.env.BASE_URL}gmail-chrome/`}>Gmail chrome</a>
+        <a href={`${import.meta.env.BASE_URL}components/`}>Components</a>
+        <a href="https://github.com/HCI-Nerdz/piles">Repo</a>
+      </nav>
+    </header>
+    <main class="demo-main">
+      <slot />
+    </main>
+  </body>
+</html>
+
+<style>
+  :global(body) {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, sans-serif;
+    background: #0f172a;
+    color: #e2e8f0;
+  }
+  .demo-hero {
+    padding: 1.25rem 1.5rem 0.75rem;
+    border-bottom: 1px solid #334155;
+  }
+  .eyebrow {
+    margin: 0 0 0.35rem;
+    font-size: 0.82rem;
+    color: #94a3b8;
+  }
+  .eyebrow a {
+    color: #93c5fd;
+  }
+  h1 {
+    margin: 0;
+    font-size: 1.75rem;
+  }
+  .tagline {
+    margin: 0.35rem 0 0.75rem;
+    color: #94a3b8;
+  }
+  .demo-nav {
+    display: flex;
+    gap: 1rem;
+    font-size: 0.88rem;
+  }
+  .demo-nav a {
+    color: #93c5fd;
+  }
+  .demo-main {
+    padding: 1rem 1.5rem 2rem;
+  }
+  :global(.lede) {
+    color: #94a3b8;
+    max-width: 42rem;
+  }
+  :global(.catalog-section) {
+    margin-bottom: 2rem;
+  }
+  :global(.catalog-section h2) {
+    font-size: 1.1rem;
+    margin-bottom: 0.65rem;
+  }
+  :global(.catalog-stage) {
+    background: #f6f8fc;
+    border-radius: 0.65rem;
+    padding: 1rem;
+    color: #1f2937;
+  }
+</style>

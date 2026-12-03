@@ -1,0 +1,12 @@
+name "piles-ui"
+description "Avalonia-D UI controls for Piles"
+authors "HCI-Nerdz"
+license "MIT"
+
+dependency "piles-core" path="../piles-core"
+dependency "avalonia-d" version="0.1.0"
+
+configuration "library" {
+  targetType "library"
+  sourcePaths "source"
+}
