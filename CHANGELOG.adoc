@@ -2,6 +2,15 @@
 :toc:
 :toclevels: 3
 
+== 2026-12-04
+
+The standalone demo page uses the same neutral zone surface as the org site.
+
+=== Neutral page chrome
+
+* The page around the mail window is a neutral surface. Links in that chrome are no longer the site accent. The mail window keeps its own colors.
+* Detail: link:changelog-details/2026-12-04%20-%20neutral-page.adoc[Neutral page chrome]
+
 == 2026-12-03
 
 The published demo was a header over an unstyled page.

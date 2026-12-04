@@ -1,0 +1,5 @@
+= 2026-12-04
+
+== Neutral page chrome
+
+The standalone Piles demo vendors the HCI Nerdz demo theme. That theme now uses a neutral surface inside the demo zone. The page chrome follows it. The mail window keeps the product palette, including sentiment color, urgency, and the dashed importance ring.

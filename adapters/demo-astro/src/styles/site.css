@@ -3,8 +3,8 @@
   --page-ink: var(--demo-ink);
   --page-muted: var(--demo-muted);
   --page-line: color-mix(in srgb, var(--demo-ink) 16%, transparent);
-  --page-accent: var(--demo-bar);
-  --page-surface: #f7f9fb;
+  --page-accent: var(--demo-ink);
+  --page-surface: #ffffff;
   color-scheme: light;
 }
 
@@ -13,8 +13,8 @@ html[data-theme='dark'] {
   --page-ink: var(--demo-ink);
   --page-muted: var(--demo-muted);
   --page-line: color-mix(in srgb, var(--demo-ink) 16%, transparent);
-  --page-accent: var(--demo-bar);
-  --page-surface: #243044;
+  --page-accent: var(--demo-ink);
+  --page-surface: #18181b;
   color-scheme: dark;
 }
 
