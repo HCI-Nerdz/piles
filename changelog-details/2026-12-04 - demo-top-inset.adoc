@@ -1,0 +1,5 @@
+= 2026-12-04
+
+== Top inset includes the label
+
+The 50px above the desk is the distance from the top of the band to the live surface. The DEMO label sits inside that bar. The stylesheet is the vendor copy of the org site's demo theme.

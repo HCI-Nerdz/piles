@@ -6,6 +6,11 @@
 
 The standalone demo page uses the same neutral zone surface as the org site.
 
+=== Top inset includes the label
+
+* The 50px above the desk is measured from the top of the band. The DEMO label sits inside that 50px.
+* Detail: link:changelog-details/2026-12-04%20-%20demo-top-inset.adoc[Top inset includes the label]
+
 === Space around the live desk
 
 * The DEMO band keeps 50px above and below the desk. The label and the window frame sit outside that space.

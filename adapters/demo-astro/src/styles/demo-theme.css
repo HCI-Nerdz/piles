@@ -68,7 +68,11 @@ html.demo-theme {
   position: sticky;
   top: var(--site-header-h, 4.25rem);
   z-index: 6;
-  padding: 0.7rem var(--demo-pad) 0.75rem;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  height: 50px;
+  padding: 0 var(--demo-pad);
   border-top: 0.35rem solid var(--demo-bar);
   background: var(--demo-bar-bg);
   color: var(--demo-bar);
@@ -94,13 +98,14 @@ html.demo-theme {
   pointer-events: none;
 }
 
-/* At least 50px of the band above and below the live surface.
-   The DEMO label and the bottom bar sit outside this inset.
-   The window frame's own padding does not count.
-   A .demo-band-live wrapper owns the inset when a page has one,
-   so the bars do not add a second gap. */
-.demo-band:not(:has(> .demo-band-live)) > .demo-band-top {
-  margin-bottom: 50px;
+/* 50px from the top boundary to the live surface. The DEMO label
+   sits inside that 50px (the top bar is that tall) and is not added
+   again. Below the surface, 50px sits outside the window frame.
+   A .demo-band-live wrapper does not add a second top gap.
+   The first block after the label keeps no extra top margin, or the
+   50px would grow by that margin. */
+.demo-band.demo-band > .demo-band-top + * {
+  margin-top: 0;
 }
 
 .demo-band:not(:has(> .demo-band-live)) > .demo-band-bottom {
@@ -109,7 +114,8 @@ html.demo-theme {
 
 .demo-band-live {
   box-sizing: border-box;
-  padding-block: 50px;
+  padding-top: 0;
+  padding-bottom: 50px;
 }
 
 /* Inside the zone, site tokens resolve to a neutral control palette
