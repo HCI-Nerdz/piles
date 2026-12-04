@@ -163,6 +163,32 @@ html.demo-theme[data-theme='dark'] {
   border-color: transparent;
 }
 
+/* Text fields the page script inserts miss scoped styles and stay browser controls.
+   A rule that names the field, including a product search box, is more specific. */
+:where(.demo-band) :where(
+  input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='file']):not([type='color']):not([type='hidden']):not([type='button']):not([type='submit']):not([type='reset']),
+  select,
+  textarea
+) {
+  box-sizing: border-box;
+  min-height: 2.25rem;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 0.375rem;
+  background: var(--ink);
+  color: var(--paper);
+  font: 400 0.875rem/1.25 var(--font-body);
+}
+
+:where(.demo-band) :where(
+  input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='file']):not([type='color']):not([type='hidden']):not([type='button']):not([type='submit']):not([type='reset']),
+  select,
+  textarea
+):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
 /* A desk's own background is more specific than .demo-band. These pairs win so the band stays visible. */
 html .desk.demo-band,
 html .peel-lab.demo-band,
