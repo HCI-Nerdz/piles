@@ -181,10 +181,103 @@ html.demo-theme[data-theme='dark'] {
 }
 
 :where(.demo-band) .actions button.primary,
-:where(.demo-band) .choice.is-selected {
+:where(.demo-band) .choice.is-selected,
+:where(.demo-band) .choice.is-on {
   background: var(--honesty);
   color: var(--ink);
   border-color: transparent;
+}
+
+/* Demo controls sit outside the product window. The frame around that window
+   is the same on every zone. A product paints inside the frame. */
+.demo-band .demo-harness,
+.demo-band .demo-controls {
+  margin: 0.25rem 0 1.25rem;
+  padding: 0.85rem 1rem;
+  border: 1px dashed var(--line);
+  border-radius: 0.5rem;
+  background: transparent;
+  color: var(--paper);
+  font-family: var(--font-body);
+}
+
+.demo-band .demo-harness h2,
+.demo-band .demo-controls h2 {
+  margin: 0 0 0.35rem;
+  color: var(--paper);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 650;
+}
+
+.demo-band .demo-harness p,
+.demo-band .demo-controls p {
+  margin: 0 0 0.65rem;
+  color: var(--paper-muted);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+}
+
+.demo-band .demo-harness p:last-child,
+.demo-band .demo-controls p:last-child {
+  margin-bottom: 0;
+}
+
+.demo-band .mode-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--paper-muted);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.demo-band .mode-toggle input {
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--focus);
+}
+
+.demo-band .facsimile-bezel {
+  border: 1px solid var(--line);
+  border-radius: 0.8rem;
+  overflow: hidden;
+  background: var(--ink);
+  box-shadow: 0 16px 40px color-mix(in srgb, var(--paper) 12%, transparent);
+}
+
+.demo-band .window-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 2.5rem;
+  padding: 0 1.25rem;
+  background: color-mix(in srgb, var(--ink) 82%, var(--paper));
+  border-bottom: 1px solid var(--line);
+  color: var(--paper);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+}
+
+.demo-band .window-controls {
+  display: flex;
+  gap: 0.45rem;
+}
+
+.demo-band .window-controls i {
+  display: block;
+  width: 0.7rem;
+  height: 0.7rem;
+  border: 1px solid var(--paper-muted);
+  border-radius: 0.12rem;
+}
+
+.demo-band .window-controls i:last-child {
+  background: #b91c1c;
+  border-color: #b91c1c;
 }
 
 /* Text fields the page script inserts miss scoped styles and stay browser controls.
