@@ -6,6 +6,11 @@
 
 The standalone demo page uses the same neutral zone surface as the org site.
 
+=== Space around the live desk
+
+* The DEMO band keeps 50px above and below the desk. The label and the window frame sit outside that space.
+* Detail: link:changelog-details/2026-12-04%20-%20demo-zone-inset.adoc[Space around the live desk]
+
 === Neutral page chrome
 
 * The page around the mail window is a neutral surface. Links in that chrome are no longer the site accent. The mail window keeps its own colors.

@@ -94,6 +94,24 @@ html.demo-theme {
   pointer-events: none;
 }
 
+/* At least 50px of the band above and below the live surface.
+   The DEMO label and the bottom bar sit outside this inset.
+   The window frame's own padding does not count.
+   A .demo-band-live wrapper owns the inset when a page has one,
+   so the bars do not add a second gap. */
+.demo-band:not(:has(> .demo-band-live)) > .demo-band-top {
+  margin-bottom: 50px;
+}
+
+.demo-band:not(:has(> .demo-band-live)) > .demo-band-bottom {
+  margin-top: 50px;
+}
+
+.demo-band-live {
+  box-sizing: border-box;
+  padding-block: 50px;
+}
+
 /* Inside the zone, site tokens resolve to a neutral control palette
    (bare shadcn: zinc surface, near-black primary, system type).
    A declaration that sets a literal color is that control's own style

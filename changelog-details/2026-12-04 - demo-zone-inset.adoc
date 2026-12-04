@@ -1,0 +1,5 @@
+= 2026-12-04
+
+== Space around the live desk
+
+The mail window sat against the DEMO label. The band now keeps 50px above and below the desk. The label and the window frame sit outside that space. The stylesheet is the vendor copy of the org site's demo theme.
